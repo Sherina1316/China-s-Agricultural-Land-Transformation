@@ -1,4 +1,24 @@
 # China Agricultural Land Transformation
+
+<!-- interval-cacd:start -->
+## Cropland redistribution and agricultural use, 2000–2023
+
+[Interval analysis and data requirements](docs/interval_analysis.md) · [Workflow entry point](scripts/08_interval_workflow.py) · [Reproducibility checks](scripts/interval/verify_results.py)
+
+This analysis links pixel-level cropland gains and losses to annualized changes in four agricultural-use components and six socio-ecological indicators across 31 provincial-level regions. It retains the original PCA scores. The three model specifications compare changes in agricultural use (M0), cropland transitions (M1) and both together (M2).
+
+For the fastest route, save the revised **Supplementary Data 3.xlsx** in `data/raw/`. Use Python 3.12 in a separate environment and run from the repository root.
+
+~~~bash
+python -m pip install -r requirements-interval.txt
+python scripts/08_interval_workflow.py --mode panel --outdir outputs/interval
+~~~
+
+The panel route reproduces the interval models, Figure 7, Table 5 and Tables S10–S13. The [tables and raster routes](docs/interval_analysis.md#input-routes) also reconstruct the panel and support Figures 2–3 and Tables S9 and S14. The original level-based workflow below remains separately runnable. This repository distributes code and input specifications. Study data must be obtained separately.
+
+## Original workflow
+
+<!-- interval-cacd:end -->
 This repository provides an English-only, template-path-based Python workflow for analysing China's agricultural land-use transformation from 2000 to 2023. The workflow separates physical cropland extent from statistical crop sown area, diagnoses their decoupling, constructs agricultural-use components, estimates spatial-temporal associations and generates publication-ready diagnostic figures.
 
 The repository does not include raw third-party datasets. Users should place their own data in the template folders described below.

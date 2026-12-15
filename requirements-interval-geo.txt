@@ -1,0 +1,8 @@
+-r requirements-interval.txt
+# Additional dependencies for CACD raster extraction and the Step 1 self-test.
+geopandas==1.2.1
+pyogrio==0.13.0
+rasterio==1.5.2
+shapely==2.2.0
+pyproj==3.8.0
+tqdm==4.70.1
